@@ -1,0 +1,6 @@
+feature,importance_gain
+road_id,0.45206252
+time_id,0.2977617
+weekday,0.038557153
+hour,0.16717507
+is_weekend,0.04444356

@@ -1,0 +1,15 @@
+# ---- 超出 GitHub 单文件 100 MB 硬限制的中间产物 ----
+# 可重建：03_脚本/step1_build_master.py → master.pkl
+#         03_脚本/step2_diagnostics.py  → master_split.pkl
+01_数据/processed/master.pkl
+01_数据/processed/master_split.pkl
+
+# ---- Python 字节码缓存 ----
+__pycache__/
+*.pyc
+
+# ---- LaTeX 编译中间文件（report.pdf 本身已纳入版本） ----
+# 注意：只忽略 05_报告/ 下的编译日志；04_结果/*.log 是实验运行日志，属于证据留档，照常上传
+05_报告/*.aux
+05_报告/*.log
+05_报告/*.out

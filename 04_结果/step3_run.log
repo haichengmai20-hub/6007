@@ -1,0 +1,44 @@
+﻿[03:55:04] rows train/val/test = 1,300,901/277,344/277,344; test mean speed = 38.754
+[03:55:05] E0a done (test 3.2846)
+[03:55:05] E0c Ridge weather-only: α=300, val 7.8825, test 9.1666 (0s)
+[03:55:07] E0b Ridge base: α=100, val 4.8778, test 4.4756 (2s)
+[03:55:09] E1 Ridge base+wx: α=300, val 4.7882, test 4.4649 (2s)
+[03:55:12] E1lag +precip lags: α=300, val 4.8238, test 4.4894 (4s)
+[03:55:14] E1 OLS weather coefficients (std units, day-clustered SE):
+            term      coef  cluster_se         z             p   ci_lo95  ci_hi95
+temperature_2m_s  0.128792    0.039094  3.294456  9.861230e-04  0.052169 0.205415
+ precipitation_s -0.024456    0.020083 -1.217795  2.233019e-01 -0.063818 0.014905
+wind_speed_10m_s  0.351601    0.010487 33.528615 1.845686e-246  0.331048 0.372155
+   cloud_cover_s  0.015482    0.012865  1.203428  2.288109e-01 -0.009734 0.040698
+[03:55:16] VIF (4s) done
+[03:55:16] xgboost 3.4.1
+[03:56:44] E2 XGB base (compact): 927 rounds (88s), val 5.7174, test 5.0494
+[03:58:14] E2 XGB +weather (compact): 763 rounds (90s), val 5.6129, test 5.1257
+[03:58:14] ΔMAE Ridge E0b→E1: +0.0107, 95% CI [-0.0187, +0.0416], P(>0)=0.746
+[03:58:14] ΔMAE XGB base→+wx: -0.0762, 95% CI [-0.1088, -0.0394], P(>0)=0.000
+[03:58:14] E3:
+       group      n  MAE_e0a  MAE_e0b   MAE_e1  MAE_e2b  MAE_e2w  dMAE_ridge  dMAE_xgb
+   peak&rain   8988 5.361251 6.936388 6.923873 6.375535 6.522714    0.012516 -0.147178
+    peak&dry  44940 4.357341 6.097113 6.102582 5.902651 6.042720   -0.005469 -0.140069
+offpeak&rain  33384 3.380596 4.525877 4.451505 5.186117 5.206199    0.074372 -0.020082
+ offpeak&dry 190032 2.915831 3.966901 3.963592 4.760927 4.828565    0.003309 -0.067637
+  cluster_C1 117936 3.522385 4.844910 4.871719 5.476942 5.565979   -0.026809 -0.089038
+  cluster_C2 159408 3.108683 4.202356 4.163839 4.733149 4.799898    0.038518 -0.066750
+     weekend  61632 3.316427 3.917527 3.944185 4.734063 4.823799   -0.026658 -0.089736
+     weekday 215712 3.275511 4.635039 4.613615 5.139540 5.211909    0.021423 -0.072369
+                         model split      MAE      RMSE  MAE_pct_of_mean
+            E0a road×slot mean   val 3.864335  5.834284         0.096817
+            E0a road×slot mean  test 3.284603  5.060212         0.084756
+E0c Ridge weather-only (α=300)   val 7.882468 10.026023         0.197487
+E0c Ridge weather-only (α=300)  test 9.166571 11.869830         0.236533
+        E0b Ridge base (α=100)   val 4.877774  6.570189         0.122208
+        E0b Ridge base (α=100)  test 4.475592  6.164346         0.115488
+      E1 Ridge base+wx (α=300)   val 4.788238  6.527871         0.119965
+      E1 Ridge base+wx (α=300)  test 4.464853  6.236804         0.115211
+    E1lag +precip lags (α=300)   val 4.823818  6.540135         0.120856
+    E1lag +precip lags (α=300)  test 4.489355  6.209879         0.115843
+                   E2 XGB base   val 5.717381  7.736219         0.143243
+                   E2 XGB base  test 5.049434  6.890596         0.130295
+               E2 XGB +weather   val 5.612887  7.585552         0.140625
+               E2 XGB +weather  test 5.125662  6.993891         0.132262
+[03:58:14] step3 (main split) complete — results persisted

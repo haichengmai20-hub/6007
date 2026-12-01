@@ -1,0 +1,550 @@
+===== PAGE 1 =====
+CIE6006
+Data Analytics
+Qingyu Li
+liqingyu@cuhk.edu.cn 
+Schoolof Science and Engineering,  
+TheChineseUniversityofHongKong, Shenzhen
+
+===== PAGE 2 =====
+• Discussions
+– WeChatgroup
+– Notes at Blackboard 
+(https://bb.cuhk.edu.cn/)
+Course Information CIE6006/MCE5918
+
+===== PAGE 3 =====
+• Lecture time &venue
+– Wednesday: 2:00 pm–5:00 pm, XILI Campus 6A609
+Course Information CIE6006/MCE5918
+===== PAGE 4 =====
+• Homework(10%): 10% for 1 assignment
+• In-class quiz (10%): each 5% for 2 quizzes
+• Mid-term Exam (30%)
+• Project (at most 3 students as a group) (50%): 
+• Practical applications of data analysis
+• Implementation of algorithms on your selected data
+• Project presentation (25%)
+• Academic report (25%)
+- For your information, you can work in teams of up to 3 people. We do 
+expect that projects done with 3 people have more impressive writeup and 
+results than projects done with fewer people.  While we encourage that 
+you work in teams, you may also work alone.
+Course Information CIE6006/MCE5918
+===== PAGE 5 =====
+• Assessment Scheme: 
+✓ Homework (10%)
+➢ coding exercises, problem-solving, and short analyses
+✓ In-class quiz(10%)
+➢ includes both multiple-choice items and problem-solving tasks
+✓ Mid-term exam(30%)
+➢ includes both multiple-choice items and problem-solving tasks
+✓ Project presentation (25%)
+➢ introduces the topic, dataset, results, and discussion in 10 min + 3 
+mins Q&A
+✓ Academic report (25%)
+➢ excluding supplementary, 4 pages, double column (template will be 
+provided). 
+Course Information CIE6006/MCE5918
+===== PAGE 6 =====
+• Topic Scope: 
+✓ Focus on a single city or multiple cities (cross-city comparison 
+is strongly encouraged).
+✓ Address a real urban problem, such as:
+➢ Environment & sustainability (air quality, heat island)
+➢ Functional zoning & land-use planning
+➢ Urban vitality & spatial quality (activity, perception)
+➢ Transportation & mobility (congestion, travel patterns)
+➢ Public services & facilities (accessibility, equity)
+➢ Governance & citizen feedback (social media, complaint data)
+➢ …
+➢ …
+Project Guidelines – Urban Data Analysis
+===== PAGE 7 =====
+• Data Requirements
+✓ Use at least two different data sources (e.g., remote sensing 
+imagery+ Weibo data, Point of interest data + census, taxi GPS 
++ weather, street-view images + land-use maps).
+✓ Collect data independently – provide clear documentation of 
+sources (APIs, official statistics, web scraping, open datasets).
+✓ Ensure the dataset is large enough for robust statistical 
+analysis (e.g., >1000 records for regression, or full spatial 
+coverage for a city).
+Project Guidelines – Urban Data Analysis
+===== PAGE 8 =====
+• Analytical Methods
+✓ Your project must include at least one inferential or 
+predictive model:
+➢ Inferential statistics – regression, hypothesis testing (with p-values, 
+diagnostics like VIF).
+➢ Classical machine learning – clustering (K-means, DBSCAN), 
+classification, tree-based models (Random Forest, XGBoost) with 
+feature importance.
+➢ Deep learning – use CNN  or Transformer , etc. – only when data 
+structure justifies it.
+➢ large language models (LLM) / Multimodal large language models 
+(MLLM )– for multimodal understanding (explain your prompt design 
+and output quantification).
+Project Guidelines – Urban Data Analysis
+===== PAGE 9 =====
+Textbook
+• Leskovec, Jure, Anand Rajaraman, and Jeffrey David 
+Ullman. Mining of massive data sets. Cambridge 
+university press, 2020.
+===== PAGE 10 =====
+Lectures
+Week Content/ topic/ activity Comment
+1 Introduction & SQL
+2 Similarity search
+3 Machine Learning-I
+4 Machine Learning-II
+5 Dimensionality Reduction & Data Visualization
+6 Recommendation Systems
+7 Mid-Term Examination
+8 Graph Analytics-I
+9 Graph Analytics-II
+10 Data streams & Web advertising HW 
+11 Large Language Models (LLMs)
+12 Project presentation
+13 Project presentation
+14 Project presentation HW  due
+Academic report due
+===== PAGE 11 =====
+CourseInformation
+• Instructor: Dr . Qingyu Li
+– XILI Campus. 6A310
+– Officehours: Wednesday , 10 am to 12 pm by appointment 
+– Research direction (Interdisciplinary research): 
+   Artificial intelligence, 
+   Remote sensing, 
+   Computer vision,
+   Geospatial analysis, etc. 
+– Personal webpage: 
+https://lqycrystal.github.io/qingyuli.github.io/
+===== PAGE 12 =====
+TA Information
+• T utor: Qinghe Liu
+–  Zhi Ren Bldg. 621, qingheliu@link.cuhk.edu.cn 
+– Office hours: Friday 14:00  to 15:30 by appointment
+===== PAGE 13 =====
+Introduction to Data Analytics
+Slides mainly credited to Prof. Jennifer Widom (Stanford)
+===== PAGE 14 =====
+Data is Everywhere
+▪ Explosion in data-driven scientific discovery, 
+business practices, medicine, education, politics,
+societal interventions, …
+▪ And it’s just the beginning
+➢ Ability to collect data across many domains will 
+continue to accelerate
+➢ Data analysis techniques will continue to improve
+“Data is the fuel of the 21st century”
+===== PAGE 15 =====
+The Two Steps of Working with Data
+(1) Collect data
+Via computers, sensors, people, events, …
+(2) Do something with it
+Make decisions, confirm hypotheses, 
+gain insights, predict future, …
+“Data Science” = Going from (1) to (2)
+===== PAGE 16 =====
+This Overview
+▪ Promises of working with data
+Applications and services
+▪ Data tools and techniques 
+Database management systems 
+Data mining and machine learning
+▪ Pitfalls in working with data 
+Correlation and causation 
+Underfitting and overfitting 
+Privacy and a few others
+▪ Data systems and platforms
+===== PAGE 17 =====
+Promises of Working with Data
+(1) Collect data
+(2) Do something with it
+beneficial
+===== PAGE 18 =====
+Traffic
+(1) Collect data
+(2) Do something with it
+===== PAGE 19 =====
+Recommender Systems
+(1) Collect data
++ music, news, friends, romantic partners, and many more!
+(2) Do something with it
+===== PAGE 20 =====
+Web Advertising
+(1) Collect data
+(2) Do something with it
+===== PAGE 21 =====
+Sports
+(1) Collect data
+(2) Do something with it
+===== PAGE 22 =====
+Ocean Health
+44,000 sensors, over 2 billion measurements 
+Physical, chemical, biological …
+(1) Collect and curatedata
+(2) Do something with it
+===== PAGE 23 =====
+Genetics-Medicine Relationships
+PharmGKB collects, curates, and disseminates 
+knowledge about how human genetics affects
+response to medicines
+(1) Collect and curatedata
+(2) Do something with it
+===== PAGE 24 =====
+And Many More
+▪ Weather prediction
+▪ Medical diagnosis
+▪ Financial markets
+▪ Resource management
+▪ Computational social science
+▪ Smart buildings and cities
+▪
+ The list goes on and on, 
+and it’s still early days
+===== PAGE 25 =====
+Data Tools and Techniques
+▪ Basic Data Manipulation and Analysis 
+Performing well-defined computations or asking 
+well-defined questions (“queries”)
+▪ Data Mining
+Looking for patterns in data
+▪ Machine Learning
+Using data to build models and make predictions
+▪ Data Visualization
+Graphical depiction of data
+▪ Data Collection and Preparation
+===== PAGE 26 =====
+Basic Data Manipulation and Analysis
+Performing well-defined computations or 
+asking well-defined questions (“queries”)
+▪ Average January low temperature for each 
+country over last 20 years
+▪ Number of items over $100 bought by 
+females between ages 20 and 30
+▪ Frequency of specific medicine relieving 
+specific symptoms
+▪ The ten stocks whose price varied the most 
+over the past year
+===== PAGE 27 =====
+Basic Data Manipulation and Analysis
+Performing well-defined computations or 
+asking well-defined questions (“queries”)
+h
+co
+▪ Fre
+rage January low temperature for eac 
+untry over last 20 years
+ber of items over $100 bought by 
+ales between ages 20 and 30
+quency of specific medicine relieving
+specific symptoms
+▪ The ten stocks whose price varied the most 
+over the past year
+▪ Ave• Spreadsheets
+• Relational (SQL) database systems
+▪ Num• “NoSQL” / scalable systems 
+fem• Programming languages with
+data support (e.g., Python, R)
+===== PAGE 28 =====
+Data Mining
+Looking for patterns in data
+▪ Items X,Y ,Zare bought together frequently
+▪ People who like movie X also like movie Y
+▪ Patients who respond well to medicines X 
+and Y also respond well to medicine Z
+▪ Students going to the same university are 
+frequently online friends
+▪ Wealthier people are moving from cities to 
+suburbs
+===== PAGE 29 =====
+Data Mining
+Looking for patterns in data
+▪ Items X,Y ,Zare bought together frequently
+▪ Peopl ie Y
+es X
+and Y
+▪ Stude
+e who like movie X also like mov
+ts who respond well to medicin 
+also respond well to medicine Z
+nts going to the same university are
+frequently online friends
+▪ Wealthier people are moving from cities to 
+suburbs
+ Frequent item-sets
+▪ Patien  Association rules
+ Specialized techniques for 
+networks, text, multimedia
+===== PAGE 30 =====
+Machine Learning
+Using data to build models and make predictions
+▪ Customers who are women over age 20 are 
+likely to respond to an advertisement
+▪ Students with good grades are predicted to do 
+well on the SAT
+▪ The temperature of a city can be estimated as
+the average of its nearby cities, unless some of
+the cities are on the coast or in the mountains
+===== PAGE 31 =====
+Machine Learning
+Using data to build models and make predictions
+▪ Customers 
+likely to re
+over age 20 are 
+rtisement
+re predicted to do
+well on the
+who are women 
+spond to an adve
+ith good grades a 
+SAT
+▪ The temperature of a city can be estimated as
+the average of its nearby cities, unless some of 
+the cities are on the coast or in the mountains
+Roughly: Basic data analysis and data mining 
+give answers from the available data, while 
+machine learning uses the available data to 
+make predictions about missing or future data
+ Regression
+ Classification
+▪ Students w  Clustering
+===== PAGE 32 =====
+Data Visualization
+“A picture is worth a thousand words”
+trillion data points
+===== PAGE 33 =====
+Early Data Visualization
+Napoleon's Army
+
+===== PAGE 34 =====
+Fancy Data Visualization
+
+===== PAGE 35 =====
+Basic Data Visualization
+Don’t underestimate the power of basic visualizations
+▪ Bar charts
+▪ Pie charts
+▪ Scatterplots
+▪ Maps
+
+===== PAGE 36 =====
+Misleading Data Visualization
+
+===== PAGE 37 =====
+Data Collection and Preparation
+The “dirty” secret of working with data
+▪ Extracting data from difficult sources
+▪ Filling in missing values
+▪ Removing suspicious data
+▪ Making formats, encoding, and units consistent
+▪ De-duplicating and matching
+Data preparation often 
+consumes 80% or more of the 
+effort in a data-driven project
+===== PAGE 38 =====
+Pitfalls of Working With Data
+(1) Collect data
+(2) Do something with it
+correct
+===== PAGE 39 =====
+Correlation and Causation
+Data analysis, data mining, and machine learning 
+can reveal relationships between data values
+Correlation – Values track each other
+• Height and Shoe Size
+• Grades and SAT Scores
+Causation – One value directly influences another
+• Education Level → Starting Salary
+• Temperature → Cold Drink Sales
+===== PAGE 40 =====
+Correlation and Causation
+Correlation – Values track each other
+• Height and Shoe Size
+• Grades and SAT Scores
+Causation – One value directly influences another
+• Education Level → Starting Salary
+• Temperature → Cold Drink Sales
+“Correlation does not imply causation”
+===== PAGE 41 =====
+Correlation and Causation
+▪ Correlation can be result of causation from a 
+hidden “confounding variable”
+▪ A and B are correlated because there’s a 
+hidden C such that C → A and C → B
+❖ Homeless population and crime rate 
+Confounding variable: unemployment
+❖ Forgetfulness and poor eyesight 
+Confounding variable: age
+❖ Height and shoe size
+❖ Grades and SAT scores
+“Correlation does not imply causation”
+===== PAGE 42 =====
+Correlation and Causation
+▪ Correlation can be result of causation from a 
+hidden “confounding variable”
+▪ A and B are correlated because there’s a 
+hidden C such that C → A and C → B
+“Correlation does not imply causation”
+▪ Correlation is usually “easy” to test
+▪ Causation is typically impossible to test
+===== PAGE 43 =====
+Correlation and Causation
+
+===== PAGE 44 =====
+Surprising Correlation #1
+
+===== PAGE 45 =====
+Surprising Correlation #2
+
+===== PAGE 46 =====
+Surprising Correlation #3
+
+===== PAGE 47 =====
+“Spurious Correlations” Website
+http://www.tylervigen.com/
+===== PAGE 48 =====
+Underfitting and Overfitting
+Machine learning uses data to create a “model” 
+and uses model to make predictions
+▪ Customers who are women over age 20 are 
+likely to respond to an advertisement
+▪ Students with good grades are predicted to do 
+well on the SAT
+▪ The temperature of a city can be estimated as
+the average of its nearby cities, unless some of
+the cities are on the coast or in the mountains
+===== PAGE 49 =====
+Underfitting
+Model used for predictions is too simplistic
+▪ 60% of men and 70% of women responded to an 
+advertisement, therefore all future ads should 
+go to women
+▪ If a furniture item has four legs and a flat top it 
+is a dining room table
+▪ The temperature of a city can be estimated as
+the average of its nearby cities, unless some of
+the cities are on the coast or in the mountains
+===== PAGE 50 =====
+Overfitting
+Model used for predictions is too specific
+▪ The best targets for an advertisement are 
+married women between 25 and 27 years with 
+short black hair,one child, and one pet dog
+▪ If a furniture item has four 100 cm legs with 
+decoration and a flat polished wooden top with 
+rounded edges then it is a dining room table
+===== PAGE 51 =====
+Regression
+▪ Fit a line or curve to a set of points (model)
+▪ Use model to predict values for new points
+
+===== PAGE 52 =====
+Underfitting
+Model is too simplistic
+
+===== PAGE 53 =====
+Overfitting
+Model is too specific
+===== PAGE 54 =====
+Data Privacy
+▪ Individual data collected covertly
+• Edward Snowden, “metadata” argument
+▪ Individual data collected legally but used 
+questionably
+• Individual “information trails” are enormous
+• Targetstores pregnancy mailing
+▪ Individual data deduced from “anonymous” 
+public data
+• Governor of Massachusetts health record
+===== PAGE 55 =====
+Languages, Systems, Platforms
+▪ Spreadsheets
+Surprisingly versatile and powerful for data 
+analysis tasks, provided data is not too large
+▪ Programming languages with data support
+• R Language – powerful statistical features
+• Python – general-purpose language with R-like 
+add-ons (Pandas, SciPy, scikit-learn)
+===== PAGE 56 =====
+Languages, Systems, Platforms
+▪ Relational Database Management Systems
+• Also called RDBMS, SQL Systems
+• Long-standing solution for reliability,efficiency, 
+powerful query processing
+• Works for all but truly extreme data sizes, or 
+highly unstructured data
+▪ “NoSQL” Systems
+• Distributed/scalable processing
+• Some specifically target unstructured data 
+(documents, graphs)
+===== PAGE 57 =====
+Languages, Systems, Platforms
+▪ Specialized languages on scalable systems
+• MapReduce / Hadoop
+• Spark generalized data flow
+▪ Systems for data preparation
+▪ Systems for data visualization
+===== PAGE 58 =====
+Languages, Systems, Platforms
+▪ Data processing in the cloud
+• Amazon Web Services, Google Cloud, 
+Microsoft Azure
+• Data storage
+• Data processing: SQL, Hadoop, Spark
+• Machine learning libraries
+• Integration with visualization systems
+===== PAGE 59 =====
+How Much Data is There?
+Complete works of William Shakespeare
+5 megabytes
+Average individual
+50 gigabytes (10,000 Shakespeares)
+USA Library of Congress
+10 terabytes (2 million Shakespeares)
+Uploaded to Facebook daily
+1 petabyte (200 million Shakespeares)
+Produced by humanity daily
+2.5 exabytes (500 trillion Shakespeares)
+===== PAGE 60 =====
+“Big Data”
+Some domains produce vast quantities of data, 
+and some analyses require “big data” to be 
+effective
+➢ Most tools and techniques apply to data of all sizes
+➢ Big insights can come from small/medium data
+Sometimes twenty Spark servers 
+in the cloud are required.
+More often a laptop with SQL, Python, 
+or simple spreadsheets does the job.
+===== PAGE 61 =====
+https://www.ted.com/talks/tim_smith_exploration_a_la_frontiere_du_big_data_les_donnees_massives?language=en
+Big data
+===== PAGE 62 =====
+https://www.ted.com/talks/kenneth_cukier_big_data_is_better_data?language=en
+Big data is better data
+
+===== PAGE 63 =====
+Big data
+How do we process and derive meaningful insights from vast ocean of information?
+===== PAGE 64 =====
+Machine Learning with BigData
+Engine
+Fuel Bigdata
+Deep
+learning
+===== PAGE 65 =====
+T uringtest
+StrongAI
+WeakAI
+Can machines think? 
+A human judge interacts with a machine and a human via text. If the 
+judge can’t reliably tell which is which, the machine passes.
+Most AI today, even the most advanced models like GPT-4 and DeepSeek 
+Machines with general intelligence akin to humans—self-aware, adaptable, 
+and capable of reasoning
+===== PAGE 66 =====
+https://www.ted.com/talks/ted_ed_how_will_ai_change_the_world?language=en

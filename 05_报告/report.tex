@@ -1,0 +1,435 @@
+% Group 16 — CIE6006 mini-paper (AI-conference style, two column)
+% Compile: pdflatex report.tex ×2  (or latexmk -pdf report.tex)
+% Figures are 3.4 in canvases, inserted at ~1:1 into a 3.37 in column.
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{times}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=2em
+\titlespacing*{\section}{0pt}{5pt plus 1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt minus 1pt}{0.6em}
+
+\graphicspath{{../04_结果/figures/}}
+
+\title{\bfseries Weather as Incremental Information for\\ Urban Traffic Speed Estimation in Guangzhou}
+\author{Group 16 --- Wang Lingli (226010326), Mai Haicheng (226010309), Rui Ming (226010479)\\
+\small CIE6006 Urban Data Analysis, The Chinese University of Hong Kong, Shenzhen}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Urban road speeds are dominated by a stable weekly cycle---the same roads slow
+at the same slots on the same weekdays. We ask whether four hourly weather
+variables (temperature, precipitation, wind, cloud cover) carry \emph{incremental}
+information for estimating historical speeds once this cycle is controlled, and
+we measure the increment against a strong road$\times$slot baseline with
+date-blocked splits, matched training budgets, day-block bootstrap intervals and
+rolling-origin validation. Our data join 1{,}855{,}589 speed records on 214
+anonymous Guangzhou roads (61 days, 10-minute resolution) with hourly ERA5
+reanalysis. Three findings emerge. First, missingness is informative: heavy-rain
+hours are missing at roughly twice the rate of dry hours (2.06\% vs 1.13\%,
+$\chi^2{=}658.6$), so the most rain-affected cells are under-represented and
+rain effects measured on observed cells are, if anything, understated. Second,
+the apparent rain--speed gap ($-1.76$ km/h raw) is mostly calendar: in the
+additive model same-hour precipitation is null ($p{=}0.22$), but once the
+road$\times$slot mean absorbs the weekly cycle the residual association turns
+significantly negative ($-0.046$ km/h per SD, $p{=}0.008$)---small, real, and
+insufficient to change predictive error. Third, the predictive increment is
+nowhere reliable: across four matched ablation views $\Delta$MAE ranges from
+$-0.07$ to $+0.01$ km/h, with every 95\% interval either crossing zero or lying
+below it. We report these as associations under an explicit sample boundary---61
+days, one season, 214 anonymous roads---and argue that quantifying a small
+increment is itself the actionable output.
+\end{abstract}
+
+\section{Introduction}
+Urban traffic speed is strongly patterned: the same road is slow at the same
+hours on the same weekdays, week after week. Any claim that weather
+``matters'' for speed estimation must therefore show that weather adds
+information \emph{beyond} what the road-and-calendar structure already
+provides. Studies that report weather coefficients over weak baselines make the
+effective contribution hard to judge, and the pitfall cuts both ways: a weak
+baseline inflates apparent weather effects, while an unexamined baseline
+silently absorbs them.
+
+We treat the \textbf{increment}---$\Delta$MAE between matched models with and
+without weather, estimated on top of a deliberately strong baseline---as the
+primary estimand, and test four hypotheses:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \textbf{H1}: weather adds a measurable increment over a road-and-calendar
+      baseline ($\Delta$MAE $>0$).
+\item \textbf{H2}: the increment is larger in weekday peak hours.
+\item \textbf{H3}: the increment is larger during rainy hours.
+\item \textbf{H4}: precipitation lags of 1--3\,h carry additional information.
+\end{itemize}
+The design targets three failure modes: temporal leakage (date-blocked splits),
+training-budget confounds in boosted ablations (fixed-round matching), and
+over-reading a single 9-day test window (day-block bootstrap and rolling-origin).
+
+\paragraph{Data.} 1{,}855{,}589 speed observations on 214 anonymous road
+segments (mainly expressways and arterials) in Guangzhou, 2016-08-01 to
+09-30, at 10-minute resolution~\cite{dataset}, joined to hourly ERA5
+reanalysis~\cite{era5,openmeteo}---two sources collected by independent
+measurement systems.
+
+\paragraph{Contributions.}
+(1) An \textbf{increment-first evaluation design}: strong road$\times$slot
+baseline, matched $\pm$weather ablations in linear and boosted families,
+date-blocked splits, fixed training budgets, day-clustered inference, and
+rolling-origin replication.
+(2) A \textbf{data-quality finding with consequences}: missingness rises
+monotonically with hourly rain (1.13\% dry $\to$ 2.06\% above 2\,mm/h), so the
+rain-affected cells are the least observed and rain effects are understated
+rather than inflated.
+(3) A \textbf{negative-leaning result with structure}: the raw 1.76\,km/h rain
+gap is largely a calendar artifact; after deconfounding, same-hour precipitation
+is small but significantly negative, wind is robustly positive, and no ablation
+view shows a reliable positive increment---with heterogeneity and a typhoon-day
+event note completing the picture.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{../04_结果/figures/fig0_pipeline_col.pdf}
+\caption{Increment-first evaluation pipeline. Two independently collected
+sources are verified and joined (A), split by date to prevent leakage (B), fed
+to matched $\pm$weather model pairs (C, blue = without weather, orange = the
+$+$weather side), and evaluated as $\Delta$MAE with day-block bootstrap and
+rolling-origin folds (D, aqua = uncertainty).}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}
+The dataset originates from tensor-decomposition research on traffic data
+recovery~\cite{trc2018,trc2019}, where it benchmarks imputation under
+synthetic missingness; that literature does not ask what weather adds. Other
+studies of weather effects on traffic typically use weaker baselines and
+coarser temporal units. We instead make the increment over a strong calendar
+baseline the estimand, and use the missing-data mechanism itself as evidence.
+
+\section{Data}
+\paragraph{Speed observations.} Public Guangzhou urban traffic speed
+dataset~\cite{dataset} (CC-BY-4.0). Each record is the mean speed of one
+anonymous road in one 10-minute window. Theoretical grid: $214\times61\times144
+= 1{,}879{,}776$ cells; observed 1{,}855{,}589 (98.71\%); 24{,}187 missing
+(1.29\%). We re-derived every count from a checksum-verified download: no null
+fields, no duplicate keys, contiguous dates and slots.
+
+\paragraph{Weather.} Hourly ERA5 reanalysis via Open-Meteo~\cite{openmeteo}
+for the grid cell nearest central Guangzhou (23.163\textdegree N,
+113.277\textdegree E): temperature (\textdegree C), precipitation (mm,
+preceding-hour accumulation), 10\,m wind (km/h), cloud cover (\%). All 1{,}464
+hours present, zero nulls; timestamps local (UTC+8). Each 10-minute slot
+inherits its hour's weather. The two sources are independent by construction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../04_结果/figures/fig2_missing_grid.pdf}
+\caption{Missing cells: (a) by date, concentrated in early August around the
+Nida landfall; (b) by hourly precipitation bucket. Missingness is
+rain-informative ($\chi^2{=}658.6$).}
+\label{fig:missing}
+\end{figure}
+
+\paragraph{Missingness is informative.} The missing rate rises monotonically
+with hourly precipitation (Fig.~\ref{fig:missing}b): 1.13\% in dry hours and
+2.06\% above 2\,mm/h ($\chi^2{=}658.6$, $p\approx3\times10^{-145}$). Because the
+most rain-affected cells are the least observed, any rain effect estimated on
+observed cells is, if anything, understated. All 24{,}187 missing cells fall in
+the training period (Fig.~\ref{fig:missing}a); the validation and test windows
+are complete grids. The wettest day is Aug~2 (Typhoon Nida, 91.3\,mm, peaking
+04:00--14:00 local time).
+
+\paragraph{Road grouping.} With no names or coordinates, we cluster roads on
+their 144-dimension mean-speed profiles; $k{=}2$ maximizes silhouette (0.44 vs
+0.33 at $k{=}3$): a fast cluster (91 roads, 45.3\,km/h) and a slower cluster
+(123 roads, 34.3\,km/h).
+
+\section{Method}
+\paragraph{Unit and features.} One observation = one road in one 10-minute
+slot; target is speed (km/h). Calendar features: road (one-hot, 214), weekday
+(7), slot (144). Weather features: four hourly variables standardized on
+training statistics; optional 1--3\,h precipitation lags.
+
+\paragraph{Splits.} Days split chronologically 43/9/9 (train Aug~1--Sep~12,
+validation Sep~13--21, test Sep~22--30); all roads of a day stay in one block,
+so no network moment straddles train and test. Standardization, $\alpha$ and
+early stopping touch train/validation only. The validation window happens to
+contain a single rainy hour; \S\ref{sec:robust} returns to this.
+
+\paragraph{Model ladder.} Two families, each $\pm$ weather:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Additive (weak-baseline) family}: E0b ridge on calendar features;
+      E1 adds weather; E1lag adds 1--3\,h precipitation lags. Exact
+      normal-equation solves, $\alpha\in\{0.3,\dots,300\}$ by validation
+      MAE~\cite{ridge}.
+\item \emph{Strong-baseline family}: E0a = road$\times$slot training mean (the
+      baseline to beat); E1s/E2s model the residual
+      $y-\mathrm{mean}(\text{road},\text{slot})$ with ridge/XGBoost on weekday
+      $\pm$ weather, the boosted model also receiving the group mean as a
+      feature.
+\item \emph{Controls}: E0c weather-only ridge; E2 XGBoost on compact ordinal
+      features (road, slot, weekday, hour) $\pm$ weather. For the headline
+      ablation both boosted models train for the \textbf{same 927 rounds}
+      (the base model's early-stopped count), so $\Delta$MAE reflects the
+      feature change and not a different training budget; early-stopped
+      variants are reported as a sensitivity check~\cite{xgboost}.
+\end{itemize}
+
+\paragraph{Inference.} For E1 and E1s, OLS with day-clustered standard errors
+(43 clusters)~\cite{clustered} gives coefficient CIs; VIF is reported for the
+weather block.
+
+\paragraph{Increment and uncertainty.} $\Delta$MAE $=$ MAE(without)$-$MAE(with
+weather) on the test window, with 95\% intervals from a day-block bootstrap
+(1{,}000 resamples of the nine test days), plus a four-fold rolling-origin
+evaluation (test blocks Sep~3--9, 10--16, 17--23, 24--30) with hyperparameters
+frozen from the main tuning.
+
+\paragraph{Heterogeneity.} Test errors by peak (weekday 07--10, 17--20)
+$\times$ rain ($>$0.1\,mm/h), by road cluster, and for the Nida day.
+
+\section{Results}
+\subsection{Main comparison}
+\begin{table}[t]
+\centering\small
+\caption{Test-window (Sep 22--30) errors in km/h; mean test speed
+38.75\,km/h. \textbf{Bold} = best value per column.}
+\label{tab:main}
+\begin{tabular}{llrr}
+\toprule
+model & weather & MAE & RMSE \\
+\midrule
+E0c ridge, weather only & yes & 9.167 & 11.870 \\
+E0b ridge, calendar & -- & 4.476 & 6.164 \\
+E1 ridge, calendar+wx & yes & 4.465 & 6.237 \\
+E1lag ridge, +1--3\,h lags & yes & 4.489 & 6.210 \\
+E2 XGBoost, fixed 927 rounds & -- & 5.049 & 6.891 \\
+E2 XGBoost, +weather & yes & 5.121 & 6.991 \\
+E0a road$\times$slot mean & -- & 3.285 & 5.060 \\
+E1s residual ridge & -- & 3.309 & \textbf{4.987} \\
+E1s +weather & yes & 3.302 & 5.006 \\
+\textbf{E2s gm-XGBoost} & -- & \textbf{3.282} & 5.055 \\
+E2s +weather & yes & 3.284 & 5.060 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} makes the structure plain: weather alone explains almost
+nothing (MAE 9.17, $2.05\times$ the error of the calendar ridge); the additive
+calendar model halves that error; and the road$\times$slot mean---30{,}816
+group means, no regression at all---beats everything additive. The real contest
+for weather's increment therefore happens on top of E0a.
+
+\subsection{The weather increment, measured honestly}
+\label{sec:increment}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../04_结果/figures/fig3_model_comparison.pdf}
+\caption{Test MAE across the ladder (blue = without weather, orange = with).
+The road$\times$slot mean sits at 3.28\,km/h.}
+\label{fig:ladder}
+\end{figure}
+
+Four matched views of the same question (Fig.~\ref{fig:ladder}): additive ridge
+$+0.011$ $[-0.019,+0.042]$ ($P{=}0.75$); XGBoost at a fixed 927-round budget
+$\mathbf{-0.071}$ $[-0.108,-0.031]$ (the early-stopped variant agrees,
+$-0.076$); strong-baseline residual ridge $+0.007$ $[-0.021,+0.040]$
+($P{=}0.65$); strong-baseline gm-XGBoost $-0.002$ $[-0.009,+0.003]$. The
+boosted ablation carries a mechanism clue: weather columns take 9.8\% of total
+split gain in the compact model, yet test error rises---slow-moving weather acts
+as a day fingerprint that helps interpolation within the training period and
+hurts extrapolation to unseen days. No view supports H1.
+
+\subsection{What the coefficients say}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../04_结果/figures/fig7_coef_forest.pdf}
+\caption{Weather coefficients per $+1$ SD with day-clustered 95\% CIs, in the
+additive model (blue) and the strong-baseline residual model (orange).}
+\label{fig:forest}
+\end{figure}
+
+In the additive model (Fig.~\ref{fig:forest}, blue): wind $+0.352$ km/h per SD
+($p\approx10^{-246}$), temperature $+0.129$ ($p{=}0.001$), precipitation
+$-0.024$ ($p{=}0.22$), cloud $+0.015$ ($p{=}0.23$); VIF $\le 2.84$. In the
+strong-baseline residual model (orange) the picture sharpens markedly:
+precipitation becomes $-0.046$ per SD ($p{=}0.008$), wind holds at $+0.332$,
+and temperature and cloud collapse to zero. The additive one-hot slots had
+absorbed typical rain hours (rain concentrates in particular slots), masking a
+small but real conditional association. The raw rain gap (37.78 vs
+39.53\,km/h, $-1.76$) is therefore mostly \emph{when} it rains, not \emph{that}
+it rains---though a genuine residual slowdown exists.
+
+\subsection{Heterogeneity and events}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{../04_结果/figures/fig4_group_errors.pdf}
+\caption{Boosted-family test MAE by peak $\times$ rain; labels give the
+per-group $\Delta$MAE (with minus without weather). Every group is negative, so
+H2 and H3 are not supported in this family.}
+\label{fig:groups}
+\end{figure}
+
+H2 is rejected and H3 is only weakly supported, and only in the linear family:
+ridge increments are $+0.013$ (peak\&rain), $-0.005$ (peak\&dry), $+0.074$
+(off-peak\&rain) and $+0.003$ (off-peak\&dry)---where the increment is positive
+it lives in \emph{off-peak} rain, not peak. In the boosted family every group is
+negative (Fig.~\ref{fig:groups}). The slow-road cluster C2 ($+0.039$) benefits
+more than the fast cluster C1 ($-0.027$).
+
+The Nida day (Aug~2, 91.3\,mm, 04:00--14:00) inverts the naive story: network
+mean speed 43.21\,km/h against the August average of 39.32 ($+3.9$), and peak
+periods ran $+9.3$ km/h \emph{faster} than ordinary Tuesdays. With only speed
+data we cannot separate the candidate mechanisms, but the pattern is consistent
+with demand suppression under typhoon conditions outweighing any
+friction-driven slowdown.
+
+\subsection{Robustness}
+\label{sec:robust}
+
+Rolling-origin folds (Fig.~\ref{sup:robust}b in the supplement) give ridge
+$\Delta$ of $-0.025$, $+0.039$, $+0.113$ and $+0.023$ (three of four
+positive, mean $+0.037$), and XGBoost $\Delta$ of $-0.034$, $+0.133$,
+$+0.027$ and $-0.175$ (two of four, mean $-0.012$). The increment does not
+track rain exposure: the rainiest window (41\%, fold~1) shows both families
+negative, while the nearly dry fold~3 shows the largest ridge gain. H4 is not
+supported---E1lag (4.489) underperforms E1 (4.465) on test.
+
+\section{Discussion}
+\paragraph{What the numbers mean.} On this sample the weekly cycle is
+first-order and weather second-order. That is decision-relevant output, not
+failure: a $\Delta$MAE between $-0.07$ and $+0.01$ km/h ($\le$0.2\% of mean
+speed) with no reliably positive view does not justify a dedicated weather
+module for historical estimation in comparable settings, whereas the calendar
+baseline---free, trivial, strong---is the floor any such system must beat.
+
+\paragraph{Why the rain null is still credible.} The missing-data mechanism
+works against us: the rainiest cells are the least observed, so estimates on
+observed cells understate rather than inflate any rain effect. The deconfounded
+coefficient ($-0.046$ per SD) is small enough to matter statistically and small
+enough not to matter predictively, which is exactly the distinction our design
+was built to expose.
+
+\paragraph{Boundaries.} 61 days, one late-summer season; 214 anonymous roads
+biased toward expressways and arterials; regional reanalysis rather than
+station rain; association, not causation. The validation window's single rainy
+hour limited rain-aware tuning---our headline increments therefore rest on
+fixed-budget ablations, rolling-origin and bootstrap intervals rather than one
+split.
+
+\section{Conclusion}
+We built an increment-first evaluation of weather information for urban speed
+estimation and applied it to 1.86M observations in Guangzhou. The design
+survives its own stress tests and returns no reliable positive increment
+($\Delta$MAE between $-0.07$ and $+0.01$ km/h; the fixed-budget boosted
+ablation is significantly negative), an informative-missingness finding that
+pushes rain effects conservative, and a decomposition separating \emph{when} it
+rains (the calendar component) from \emph{that} it rains (a small but
+significant $-0.05$ km/h per SD residual association)---plus a typhoon day on
+which speeds rose.
+
+\begin{thebibliography}{9}\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{dataset} Chen, X., Chen, Y., He, Z.: Urban Traffic Speed Dataset of
+Guangzhou, China. Zenodo (2018). doi:10.5281/zenodo.1205229, CC-BY-4.0.
+\bibitem{trc2018} Chen, X., He, Z., Wang, J.: Spatial-temporal traffic speed
+patterns discovery and incomplete data recovery via SVD-combined tensor
+decomposition. Transportation Research Part C \textbf{86}, 59--77 (2018).
+\bibitem{trc2019} Chen, X., He, Z., Sun, L.: A Bayesian tensor decomposition
+approach for spatiotemporal traffic data imputation. Transportation Research
+Part C \textbf{98}, 73--84 (2019).
+\bibitem{era5} Hersbach, H., et al.: The ERA5 global reanalysis. Q. J. R.
+Meteorol. Soc. \textbf{146}, 1999--2049 (2020).
+\bibitem{openmeteo} Open-Meteo Historical Weather API.
+\url{https://open-meteo.com/en/docs/historical-weather-api}.
+\bibitem{xgboost} Chen, T., Guestrin, C.: XGBoost: A scalable tree boosting
+system. KDD (2016).
+\bibitem{ridge} Hoerl, A.E., Kennard, R.W.: Ridge regression. Technometrics
+\textbf{12}(1), 55--67 (1970).
+\bibitem{clustered} Cameron, A.C., Miller, D.L.: A practitioner's guide to
+cluster-robust inference. J. Human Resources \textbf{50}(2), 317--372 (2015).
+\end{thebibliography}
+
+% ================= Supplementary (excluded from the 4-page main text) ========
+% \onecolumn itself issues a \clearpage; an explicit one here would create a
+% stray near-empty page between the two-column text and the supplement.
+\onecolumn
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\section*{Supplementary Material}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\textwidth]{../04_结果/figures/fig5_delta_mae.pdf}
+\caption{(a) Per-day $\Delta$MAE at the fixed 927-round budget with the
+day-block bootstrap 95\% CI; (b) $\Delta$MAE across four rolling-origin folds
+(Ridge vs XGBoost).}
+\label{sup:robust}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{../04_结果/figures/fig9_eda_road_heatmap.pdf}
+\caption{Road $\times$ time-of-day mean speed for all 214 roads (rows sorted
+by cluster: C1 fast, 91 roads; C2 slower, 123 roads). Each row is one road's
+average day; the vertical dark bands are the weekday commute troughs.}
+\label{sup:heatmap}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}% pin the [t] baseline to the TOP of the image, not its bottom
+\centering
+\includegraphics[width=\linewidth]{../04_结果/figures/fig10_eda_weekhour.pdf}
+\caption{Weekly cycle: mean speed by weekday $\times$ hour. Weekday morning
+and evening troughs are clearly darker; weekends lack the commute peaks.}
+\label{sup:weekhour}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}% pin the [t] baseline to the TOP of the image, not its bottom
+\centering
+\includegraphics[width=\linewidth]{../04_结果/figures/fig12_eda_rain_cycle.pdf}
+\caption{Descriptive rain contrast: (a) mean speed by time slot, rainy vs dry
+hours; (b) dry $-$ rain difference, largest in the morning peak ($\approx$
+$+4$ km/h). The modelling sections show this gap is mostly calendar
+confounding.}
+\label{sup:raincycle}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}% pin the [t] baseline to the TOP of the image, not its bottom
+\centering
+\includegraphics[width=\linewidth]{../04_结果/figures/fig8_eda_speed_dist.pdf}
+\caption{Speed distribution by split (train/val/test overlap almost
+exactly---no distribution drift between the date blocks). Median 39.4, mean
+39.0 km/h.}
+\label{sup:dist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}% pin the [t] baseline to the TOP of the image, not its bottom
+\centering
+\includegraphics[width=\linewidth]{../04_结果/figures/fig11_eda_weather.pdf}
+\caption{Daily weather aggregates (hourly values de-duplicated before
+resampling): temperature, total precipitation (Typhoon Nida, Aug 2, is the
+peak), wind and cloud cover.}
+\label{sup:weather}
+\end{minipage}
+\end{figure}
+
+\end{document}

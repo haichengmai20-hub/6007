@@ -1,0 +1,17 @@
+﻿[04:01:45] strong baseline MAE: val 3.8643, test 3.2846
+[04:01:45] E1s resid ~ weekday: α=300, test MAE 3.3085
+[04:01:46] E1s resid ~ weekday+wx: α=300, test MAE 3.3017
+[04:01:47] E1s weather coefs (residual scale):
+            term      coef  cluster_se             p   ci_lo95   ci_hi95
+temperature_2m_s  0.002856    0.012549  8.199580e-01 -0.021740  0.027453
+ precipitation_s -0.045908    0.017407  8.354514e-03 -0.080025 -0.011791
+wind_speed_10m_s  0.331649    0.009670 8.743738e-258  0.312696  0.350602
+   cloud_cover_s -0.000013    0.015192  9.993151e-01 -0.029790  0.029764
+[04:01:47] ΔMAE ridge-on-strong-baseline = +0.0068
+[04:01:52] XGB base on strong baseline: 1 rounds (6s)
+[04:01:53] E2s XGB gm+wd: test MAE 3.2821 (1s)
+[04:01:54] E2s XGB gm+wd+wx: test MAE 3.2844 (1s)
+[04:01:54] ΔMAE xgb-on-strong-baseline = -0.0023
+[04:01:54] strong-baseline ΔMAE (ridge): +0.0068 [-0.0215, +0.0405]
+[04:01:54] strong-baseline ΔMAE (xgb): -0.0023 [-0.0087, +0.0030]
+[04:01:54] step3c complete

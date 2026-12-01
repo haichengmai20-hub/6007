@@ -1,0 +1,14 @@
+﻿[04:03:49] frozen from main tuning: ridge α=100.0, xgb rounds base=927, wx=763
+[04:04:37]   fold1 xgb base (46s)
+[04:05:21]   fold1 xgb +wx (43s)
+[04:05:21] fold 1 (2016-09-03..2016-09-09): ridge Δ=-0.0249, xgb Δ=-0.0339, rain=41%
+[04:06:22]   fold2 xgb base (59s)
+[04:07:16]   fold2 xgb +wx (53s)
+[04:07:16] fold 2 (2016-09-10..2016-09-16): ridge Δ=+0.0394, xgb Δ=+0.1328, rain=18%
+[04:08:28]   fold3 xgb base (70s)
+[04:09:31]   fold3 xgb +wx (62s)
+[04:09:31] fold 3 (2016-09-17..2016-09-23): ridge Δ=+0.1132, xgb Δ=+0.0267, rain=1%
+[04:10:55]   fold4 xgb base (81s)
+[04:12:02]   fold4 xgb +wx (67s)
+[04:12:02] fold 4 (2016-09-24..2016-09-30): ridge Δ=+0.0226, xgb Δ=-0.1752, rain=18%
+[04:12:02] step3e complete

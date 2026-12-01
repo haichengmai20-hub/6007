@@ -1,0 +1,5 @@
+ridge_alpha_base=100
+xgb_rounds_base=927
+xgb_rounds_wx=763
+weather_train_stats={'temperature_2m': (27.945275389902847, 2.265061357838627), 'precipitation': (0.5267967354933235, 1.239676942858032), 'wind_speed_10m': (7.24549639057853, 5.2063626455580545), 'cloud_cover': (83.41909184480602, 25.697703079552266)}
+lag_fill=train_mean
